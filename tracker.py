@@ -24,7 +24,7 @@ def _allow_legacy_deepsort_checkpoint():
         orig_load = torch.load
 
         def _compat_load(*args, **kwargs):
-            kwargs.setdefault("weights_only", False)
+            kwargs["weights_only"] = False
             return orig_load(*args, **kwargs)
 
         torch.load = _compat_load

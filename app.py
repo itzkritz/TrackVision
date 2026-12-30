@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+import traceback
 from collections import Counter
 from pathlib import Path
 
@@ -325,6 +326,8 @@ def main() -> None:
                     st.session_state["demo_result"] = (video_bytes, stats)
                 except Exception as exc:
                     st.error(f"Processing failed: {exc}")
+                    with st.expander("Show full error details"):
+                        st.code(traceback.format_exc())
 
             if "demo_result" in st.session_state:
                 _render_video_result(*st.session_state["demo_result"], "trackvision_demo.mp4")
@@ -356,6 +359,8 @@ def main() -> None:
                 st.session_state["upload_result"] = (video_bytes, stats, out_name)
             except Exception as exc:
                 st.error(f"Processing failed: {exc}")
+                with st.expander("Show full error details"):
+                    st.code(traceback.format_exc())
             finally:
                 tmp_path.unlink(missing_ok=True)
 
@@ -384,6 +389,8 @@ def main() -> None:
                     st.info("No objects detected above the selected confidence threshold.")
             except Exception as exc:
                 st.error(f"Image processing failed: {exc}")
+                with st.expander("Show full error details"):
+                    st.code(traceback.format_exc())
 
 
 def _render_video_result(video_bytes: bytes, stats: dict, filename: str) -> None:
