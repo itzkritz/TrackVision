@@ -86,6 +86,19 @@ class ObjectDetector:
 
         return sorted(set(resolved)) if resolved else None
 
+    def configure(
+        self,
+        conf: float | None = None,
+        imgsz: int | None = None,
+        classes: Iterable[str] | None = None,
+    ) -> None:
+        """Update runtime inference settings without reloading model weights."""
+        if conf is not None:
+            self.conf = conf
+        if imgsz is not None:
+            self.imgsz = imgsz
+        self.class_ids = self._resolve_class_filter(classes)
+
     def detect(self, frame: np.ndarray) -> list[Detection]:
         """Run YOLOv8 inference on a BGR frame.
 
